@@ -1,36 +1,96 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# TransitOps - Smart Transport Operations Platform
 
-## Getting Started
+A modern transport operations management system built with Next.js 15, Prisma, PostgreSQL, and Shadcn UI.
 
-First, run the development server:
+## Tech Stack
+
+- **Next.js 15** (App Router, JavaScript)
+- **Shadcn UI** + **Tailwind CSS**
+- **Prisma ORM** + **PostgreSQL**
+- **NextAuth** (Credentials) + **bcryptjs**
+- **React Hook Form** + **Zod**
+- **Recharts** + **Lucide Icons**
+
+## Prerequisites
+
+- Node.js 18+
+- PostgreSQL running locally
+
+## Setup
+
+### 1. Install dependencies
+
+```bash
+npm install
+```
+
+### 2. Configure environment
+
+Copy `.env.example` to `.env` and update your PostgreSQL connection:
+
+```env
+DATABASE_URL="postgresql://postgres:postgres@localhost:5432/transitops"
+AUTH_SECRET="your-secret-key-here"
+NEXTAUTH_URL="http://localhost:3000"
+```
+
+### 3. Create database
+
+```sql
+CREATE DATABASE transitops;
+```
+
+### 4. Run migrations & seed
+
+```bash
+npm run db:migrate
+npm run db:seed
+```
+
+### 5. Start development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000)
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Default Login
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Role | Email | Password |
+|------|-------|----------|
+| Admin | admin@transitops.com | admin123 |
+| Fleet Manager | fleet@transitops.com | fleet123 |
+| Dispatcher | dispatch@transitops.com | dispatch123 |
+| Safety Officer | safety@transitops.com | safety123 |
+| Financial Analyst | finance@transitops.com | finance123 |
 
-## Learn More
+## Features
 
-To learn more about Next.js, take a look at the following resources:
+- **RBAC** — Admin, Fleet Manager, Dispatcher, Safety Officer, Financial Analyst
+- **Vehicles** — Full CRUD with status tracking
+- **Drivers** — License expiry alerts and safety scores
+- **Trips** — Draft → Dispatched → Completed workflow with business rules
+- **Maintenance** — Auto vehicle status management
+- **Fuel & Expenses** — Operational cost tracking
+- **Dashboard** — KPIs, charts, recent activity
+- **Reports** — Fuel efficiency, fleet utilization, ROI, CSV/PDF export
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Business Rules
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Unique vehicle registration numbers
+- Retired/in-shop/on-trip vehicles cannot be assigned
+- Expired/suspended/on-trip drivers cannot be assigned
+- Cargo weight cannot exceed vehicle capacity
+- Dispatch/complete/cancel trips auto-update vehicle & driver status
+- Maintenance open/close auto-updates vehicle status
 
-## Deploy on Vercel
+## Scripts
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Command | Description |
+|---------|-------------|
+| `npm run dev` | Start dev server |
+| `npm run build` | Production build |
+| `npm run db:migrate` | Run Prisma migrations |
+| `npm run db:seed` | Seed sample data |
+| `npm run db:studio` | Open Prisma Studio |
